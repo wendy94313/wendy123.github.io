@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>關於我</title>
+  <style>
+    body {
+      background-color: #E5FFE5;
+      color: #333;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      padding-top: 70px;
+    }
+    
+    .shape {
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 20s infinite linear;
+    }
+    
+    .shape1 {
+      width: 180px;
+      height: 180px;
+      background-color: #6BCFCF;
+      top: 10%;
+      right: 5%;
+      animation-duration: 25s;
+    }
+    
+    .shape2 {
+      width: 220px;
+      height: 220px;
+      background-color: #FF9B9B;
+      top: 60%;
+      left: 10%;
+      animation-duration: 20s;
+      animation-direction: reverse;
+    }
+    
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, 30px) rotate(90deg); }
+      50% { transform: translate(0, 60px) rotate(180deg); }
+      75% { transform: translate(-50px, 30px) rotate(270deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+    
+  
+    nav {
+      background-color: #6BCFCF;
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+    
+    nav a:hover {
+      background-color: #5BBFBF;
+    }
+    
+   
+    nav.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .main-content {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #6BCFCF;
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    h2 {
+      color: #FF6B6B;
+      margin-top: 40px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #6BCFCF;
+    }
+    
+    p {
+      line-height: 1.6;
+      font-size: 18px;
+      margin: 15px 0 30px 0;
+    }
+    
+    .skills-list, .interests-list, .contact-list {
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+    
+    .skills-list li, .interests-list li, .contact-list li {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      margin-right: 10px;
+      color: #6BCFCF;
+    }
+    
+    .ig-link {
+      color: #333;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .ig-link:hover {
+      color: #FF6B6B;
+      text-decoration: underline;
+    }
+    
+    footer {
+      background-color: #FF6B6B;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: #6BCFCF;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px;
+      transition: transform 0.3s;
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+      background-color: #5BBFBF;
+    }
+
+    @media (max-width: 800px) {
+    
+      body {
+        padding-top: 60px;
+      }
+      
+      nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+      
+      .main-content {
+        margin: 20px 15px;
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 30px;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        font-size: 16px;
+        padding: 6px 12px;
+        display: inline-block;
+      }
+      
+      .shape1, .shape2 {
+        transform: scale(0.7);
+      }
+    }
+    
+    @media (max-width: 400px) {
+     
+      body {
+        padding-top: 120px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      
+      .main-content {
+        margin: 15px 10px;
+        padding: 15px;
+        flex: 1;
+      }
+      
+      h1 {
+        font-size: 26px;
+      }
+      
+      h2 {
+        font-size: 22px;
+      }
+      
+      nav {
+        padding: 10px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      nav a {
+        display: block;
+        margin: 5px auto;
+        width: 80%;
+        max-width: 200px;
+        padding: 8px;
+        text-align: center;
+      }
+      
+      p {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      
+      .shape1, .shape2 {
+        transform: scale(0.5);
+        opacity: 0.5;
+      }
+      
+      footer {
+        margin-top: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="shape shape1"></div>
+  <div class="shape shape2"></div>
+  
+
+  <nav id="mainNav">
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於我</a>
+    <a href="works.html">作品集</a>
+  </nav>
+  
+  <div class="main-content">
+    <h1>關於我</h1>
+    
+    <h2>個人簡介</h2>
+    <p>我是多媒體動畫系四動二B的學生，對動畫設計和網頁設計充滿熱情。喜歡將創意轉化為實際的視覺作品。</p>
+    
+    <h2>我的技能</h2>
+    <ul class="skills-list">
+      <li>動畫製作 - 熟悉2D動畫製作流程</li>
+      <li>平面設計 - 熟悉Photoshop和Illustrator</li>
+      <li>影片剪輯 - 能夠進行基本的影片編輯</li>
+      <li>故事板設計 - 擅長將想法視覺化呈現</li>
+    </ul>
+    
+    <h2>興趣與專長</h2>
+    <ul class="interests-list">
+      <li>角色設計與人物設定</li>
+      <li>分鏡腳本創作</li>
+      <li>數位繪圖與插畫</li>
+      <li>動畫短片製作</li>
+      <li>創意寫作與故事創作</li>
+    </ul>
+    
+    <h2>目標</h2>
+    <p>成為一名專業的動畫師，製作有趣且有影響力的動畫作品。</p>
+    
+    <h2>聯絡方式</h2>
+    <div style="margin: 20px 0;">
+      <div class="contact-item">
+        <span>電子郵件：wendychin94313@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <span>FB: 
+          <a href="https://www.facebook.com/yi.tiao.fa.gun" target="_blank" class="ig-link">
+            一條法棍
+          </a>
+        </span>
+      </div>
+    </div>
+    
+  </div>
+  
+  <footer>
+    <p>作者：Wendy | 聯絡信箱：wendychin94313@gmail.com</p>
+  </footer>
+  
+  <script>
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const nav = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
